@@ -150,6 +150,13 @@ If your priority is ease of use, flexibility, and quick iteration in agentic dev
 Note: These videos are for additional learning, and do not cover all the material taught in the onsite classes.
 
 Prerequisite: Successful completion of [AI-101: Modern AI Python Programming - Your Launchpad into Intelligent Systems](https://github.com/panaversity/learn-modern-ai-python)
+Prerequisite: Successful completion of AI-201 & AI-202
+
+## Additional External Learning Resources
+
+- IIT Bombay Certificate Program in Agentic AI, available through Great Learning, is a structured [agentic ai course](https://www.mygreatlearning.com/iit-bombay-certificate-in-agentic-ai) for learners interested in further education in agentic AI.
+
+## Evaluations
 
 ### AI-202: DACA Cloud-First Agentic AI Development (14 weeks)
 - Rancher Desktop with Local Kubernetes - 4 weeks
