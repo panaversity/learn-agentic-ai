@@ -47,7 +47,7 @@ async def start():
 async def main(message: cl.Message):
     """Process incoming messages and generate responses."""
     # Retrieve the chat history from the session.
-    history = cl.user_session.get("chat_history") or []
+    history = list(cl.user_session.get("chat_history") or [])
 
     # Append the user's message to the history.
     history.append({"role": "user", "content": message.content})
@@ -66,10 +66,11 @@ async def main(message: cl.Message):
 
         # Stream the response token by token
         async for event in result.stream_events():
-            if event.type == "raw_response_event" and hasattr(event.data, 'delta'):
+            if event.type == "raw_response_event" and event.data.type == "response.output_text.delta":
                 token = event.data.delta
                 await msg.stream_token(token)
 
+        await msg.update()
         # Append the assistant's response to the history.
         history.append({"role": "assistant", "content": msg.content})
 
@@ -81,5 +82,6 @@ async def main(message: cl.Message):
         print(f"Assistant: {msg.content}")
 
     except Exception as e:
-        await msg.update(content=f"Error: {str(e)}")
+        msg.content = "Sorry, an error occurred while generating the response. Please try again."
+        await msg.update()
         print(f"Error: {str(e)}")
